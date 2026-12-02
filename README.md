@@ -30,6 +30,19 @@ Before going further, be aware that **a single secret can be seen in multiple pl
 
 Of course, these are not the only types of secrets that we support. You can find an exhaustive list of our detectors in our [secrets detection engine documentation](https://docs.gitguardian.com/secrets-detection/home).
 
+## Additional fake secrets for scanner integration testing
+
+To exercise GitHub secret scanning and downstream integrations (e.g. ArmorCode) more thoroughly, this fork adds **148 additional randomly-generated, fake secrets** spread across four files. None of these values are tied to any real account, project, or infrastructure:
+
+| File | Contents |
+| --- | --- |
+| `fake_cloud_credentials.py` | AWS, GCP, Azure Storage, DigitalOcean Spaces keys |
+| `fake_saas_tokens.py` | GitHub PAT/OAuth/fine-grained tokens, Slack bot tokens/webhooks, Stripe, Twilio, SendGrid, Mailgun, npm, PyPI, Docker Hub, Heroku, Firebase, Algolia, Datadog, New Relic, OpenAI, Shopify, Square, PayPal |
+| `fake_db_connections.py` | MongoDB, PostgreSQL, MySQL, Redis, RabbitMQ connection strings |
+| `fake_misc_secrets.py` | Fake JWTs and generic high-entropy secrets |
+
+These are intended to trigger pattern-based detectors (GitHub Advanced Security secret scanning, GitGuardian, etc.) so that alerting/integration pipelines can be validated end-to-end.
+
 
 > :owl: [GitGuardian](https://www.gitguardian.com/) is an automated secrets detection service.
 We help developers and security teams secure the modern software development process.
